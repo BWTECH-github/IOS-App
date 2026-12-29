@@ -81,15 +81,15 @@
 		<key>Server detection failed, i.e. when the server at a URL is not an ownCloud instance.</key>
 		<dict>
 			<key>ca</key>
-			<string>Server detection failed, i.e. when the server at a URL is not an owncloud.online instance.</string>
+			<string>Server detection failed, i.e. when the server at a URL is not an instance of owncloud.online.</string>
 			<key>cs</key>
-			<string>Server detection failed, i.e. when the server at a URL is not an owncloud.online instance.</string>
+			<string>Server detection failed, i.e. when the server at a URL is not an instance of owncloud.online.</string>
 			<key>de</key>
 			<string>Die Servererkennung ist fehlgeschlagen, was z.B. passiert, wenn der Server unter der URL keine owncloud.online-Instanz ist.</string>
 			<key>en</key>
-			<string>Server detection failed, i.e. when the server at a URL is not an owncloud.online instance.</string>
+			<string>Server detection failed, i.e. when the server at a URL is not an instance of owncloud.online.</string>
 			<key>en-GB</key>
-			<string>Server detection failed, i.e. when the server at a URL is not an owncloud.online instance.</string>
+			<string>Server detection failed, i.e. when the server at a URL is not an instance of owncloud.online.</string>
 			<key>es</key>
 			<string>La detección del servidor falló, p.e. cuando la dirección URL del servidor no contiene una instancia de owncloud.online.</string>
 			<key>fr</key>
@@ -99,23 +99,23 @@
 			<key>ko</key>
 			<string>서버 감지에 실패했습니다. URL의 서버가 클라우드 인스턴스가 아닙니다.</string>
 			<key>lo</key>
-			<string>Server detection failed, i.e. when the server at a URL is not an owncloud.online instance.</string>
+			<string>Server detection failed, i.e. when the server at a URL is not an instance of owncloud.online.</string>
 			<key>mk</key>
-			<string>Server detection failed, i.e. when the server at a URL is not an owncloud.online instance.</string>
+			<string>Server detection failed, i.e. when the server at a URL is not an instance of owncloud.online.</string>
 			<key>nb-NO</key>
-			<string>Server detection failed, i.e. when the server at a URL is not an owncloud.online instance.</string>
+			<string>Server detection failed, i.e. when the server at a URL is not an instance of owncloud.online.</string>
 			<key>nn-NO</key>
-			<string>Server detection failed, i.e. when the server at a URL is not an owncloud.online instance.</string>
+			<string>Server detection failed, i.e. when the server at a URL is not an instance of owncloud.online.</string>
 			<key>pt-BR</key>
 			<string>A detecção do servidor falhou, ou seja, quando o servidor em uma URL não é uma instância do owncloud.online.</string>
 			<key>pt-PT</key>
-			<string>Server detection failed, i.e. when the server at a URL is not an owncloud.online instance.</string>
+			<string>Server detection failed, i.e. when the server at a URL is not an instance of owncloud.online.</string>
 			<key>ru</key>
 			<string>Не прошло определение сервера, то есть сервер по ссылке не является экземпляром owncloud.online.</string>
 			<key>sq</key>
 			<string>Zbulimi i shërbyesit dështoi, domethënë, kur shërbyesi te një URL s’është instancë owncloud.online.</string>
 			<key>sv</key>
-			<string>Server detection failed, i.e. when the server at a URL is not an owncloud.online instance.</string>
+			<string>Server detection failed, i.e. when the server at a URL is not an instance of owncloud.online.</string>
 			<key>th-TH</key>
 			<string>การตรวจหาเซิร์ฟเวอร์ล้มเหลวเช่น เมื่อใช้ URL ของเซิร์ฟเวอร์ที่ไม่ใช่อินสแตนซ์ของ owncloud.online</string>
 			<key>tr</key>
