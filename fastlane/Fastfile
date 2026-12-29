@@ -433,6 +433,8 @@ end
         appicon_path: "ownCloud/Resources/Assets.xcassets/",
         appicon_name: outputIconName
       )
+      # Xcode nimmt AppIcon.icon vor dem Symbol-Katalog, also auch dort das Bild der Marke einsetzen
+      sh("cp \"../" + iconPath + iconName + "\" ../ownCloud/Resources/AppIcon.icon/Assets/app-icon.png")
     end
   end
 
