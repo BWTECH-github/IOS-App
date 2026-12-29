@@ -535,6 +535,12 @@ end
       set_info_plist_value(path: themePath, key: "SDKGitBranch", value: sdkgitbranch)
     end
 
+    # APP_BUILD_FLAGS auf der Kommandozeile (xcargs) ersetzt den Projektwert. Auch Marken-Apps haben
+    # keine In-App-Kaeufe, daher DISABLE_APPSTORE_LICENSING immer setzen (wie tools/appstore/release.sh)
+    unless appBuildFlags.split.include?("DISABLE_APPSTORE_LICENSING")
+      appBuildFlags = (appBuildFlags + " DISABLE_APPSTORE_LICENSING").strip
+    end
+
     puts "App Name: " + appName
     puts "App Build Flags: " + appBuildFlags
     puts "Custom App Scheme: " + appCustomAppScheme
