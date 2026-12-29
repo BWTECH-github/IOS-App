@@ -560,12 +560,12 @@ end
 	# update_url_schemes can't seem to reach the second URL scheme ("oc") for authentication
 	# so using sed and a XML property instead
     if !appCustomAppScheme.empty?
-        sh 'sed "s#<string octype=\"app\">owncloud</string>#<string>' + appCustomAppScheme + '</string>#" ../ownCloud/Resources/Info.plist >../ownCloud/Resources/Info.plist.mod'
+        sh 'sed "s#<string octype=\"app\">[^<]*</string>#<string>' + appCustomAppScheme + '</string>#" ../ownCloud/Resources/Info.plist >../ownCloud/Resources/Info.plist.mod'
         sh "mv ../ownCloud/Resources/Info.plist.mod ../ownCloud/Resources/Info.plist"
     end
 
     if !appCustomAuthScheme.empty?
-        sh 'sed "s#<string octype=\"auth\">oc</string>#<string>' + appCustomAuthScheme + '</string>#" ../ownCloud/Resources/Info.plist >../ownCloud/Resources/Info.plist.mod'
+        sh 'sed "s#<string octype=\"auth\">[^<]*</string>#<string>' + appCustomAuthScheme + '</string>#" ../ownCloud/Resources/Info.plist >../ownCloud/Resources/Info.plist.mod'
         sh "mv ../ownCloud/Resources/Info.plist.mod ../ownCloud/Resources/Info.plist"
     end
 
@@ -644,9 +644,9 @@ end
         json_data["strings"]["CFBundleDisplayName"]["localizations"].each do |locale, localization_data|
           old_value = localization_data["stringUnit"]["value"]
 
-          # Replace "ownCloud" with appName (skip values already branded)
+          # Replace the checked-in product name with appName (skip values already branded)
           unless old_value.include?(appName)
-            localization_data["stringUnit"]["value"] = old_value.gsub("ownCloud", appName)
+            localization_data["stringUnit"]["value"] = old_value.gsub(/ownCloud|owncloud\.online/, appName)
           end
         end
       else
