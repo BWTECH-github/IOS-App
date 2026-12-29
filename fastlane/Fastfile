@@ -541,6 +541,21 @@ end
       appBuildFlags = (appBuildFlags + " DISABLE_APPSTORE_LICENSING").strip
     end
 
+    # Fehlen diese Texte in der Branding.plist einer Marke, zeigt die App "ownCloud" aus dem SDK.
+    # Dann gelten die Texte unserer eigenen App, mit dem Namen der Marke.
+    ownThemePath = themeFolder + "online.owncloud.ios-app/Branding.plist"
+    if File.exist?("../" + themePath) && File.exist?("../" + ownThemePath)
+      withAppName = lambda do |value|
+        value.is_a?(Hash) ? value.transform_values { |entry| withAppName.call(entry) } : value.gsub("owncloud.online") { appName }
+      end
+
+      ["authentication-oauth2.oidc-register-client-name-template", "locale.overrides"].each do |key|
+        ownValue = get_info_plist_value(path: ownThemePath, key: key)
+        next if ownValue.nil? || !get_info_plist_value(path: themePath, key: key).nil?
+        set_info_plist_value(path: themePath, key: key, value: withAppName.call(ownValue))
+      end
+    end
+
     puts "App Name: " + appName
     puts "App Build Flags: " + appBuildFlags
     puts "Custom App Scheme: " + appCustomAppScheme
@@ -638,25 +653,30 @@ end
 
     set_info_plist_value(path: "ownCloud Action Extension/Info.plist", key: "CFBundleDisplayName", value: "Save to " + appName)
     set_info_plist_value(path: "ownCloud Action Extension/Info.plist", key: "CFBundleName", value: appName)
+
+    set_info_plist_value(path: "ownCloud Intents/Info.plist", key: "CFBundleDisplayName", value: appName)
+    set_info_plist_value(path: "ownCloud Intents/Info.plist", key: "CFBundleName", value: appName)
     
-    # Update the localized CFBundleDisplayName in BOTH extensions' xcstrings
+    # Update the localized CFBundleDisplayName and CFBundleName in BOTH extensions' xcstrings
     ["../ownCloud Action Extension/InfoPlist.xcstrings", "../ownCloud Share Extension/InfoPlist.xcstrings"].each do |json_file_path|
       next unless File.exist?(json_file_path)
       json_data = JSON.parse(File.read(json_file_path))
 
-      if json_data["strings"] && json_data["strings"]["CFBundleDisplayName"]
-        UI.message("CFBundleDisplayName key found in #{json_file_path}, updating values...")
+      ["CFBundleDisplayName", "CFBundleName"].each do |key|
+        if json_data["strings"] && json_data["strings"][key]
+          UI.message("#{key} key found in #{json_file_path}, updating values...")
 
-        json_data["strings"]["CFBundleDisplayName"]["localizations"].each do |locale, localization_data|
-          old_value = localization_data["stringUnit"]["value"]
+          json_data["strings"][key]["localizations"].each do |locale, localization_data|
+            old_value = localization_data["stringUnit"]["value"]
 
-          # Replace the checked-in product name with appName (skip values already branded)
-          unless old_value.include?(appName)
-            localization_data["stringUnit"]["value"] = old_value.gsub(/ownCloud|owncloud\.online/, appName)
+            # Replace the checked-in product name with appName (skip values already branded)
+            unless old_value.include?(appName)
+              localization_data["stringUnit"]["value"] = old_value.gsub(/ownCloud|owncloud\.online/) { appName }
+            end
           end
+        else
+          UI.error("#{key} key not found in #{json_file_path}!")
         end
-      else
-        UI.error("CFBundleDisplayName key not found in #{json_file_path}!")
       end
 
       File.open(json_file_path, "w") do |f|

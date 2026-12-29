@@ -222,7 +222,7 @@ class LogFilesViewController : UITableViewController, UITableViewDragDelegate, T
 	private func provideLogURL(at indexPath: IndexPath, makeNamedCopy: Bool, completionHandler: (_ fileURL: URL?, _ name: String?, _ doneBlock: (() -> Void)?) -> Void) {
 		let logRecord = self.logRecords[indexPath.row]
 
-		// Create a file name for sharing with format ownCloud_<date>_<time>.log.txt
+		// Create a file name for sharing with format <app name>_<date>_<time>.log.txt
 		var time = ""
 		if let creationDate = logRecord.creationDate {
 			let delimiteresRegex = try? NSRegularExpression(pattern: "[/ ,:]", options: .caseInsensitive)
@@ -230,7 +230,7 @@ class LogFilesViewController : UITableViewController, UITableViewDragDelegate, T
 			time = delimiteresRegex?.stringByReplacingMatches(in: timestamp, options: .withoutAnchoringBounds, range: NSRange(location: 0, length: timestamp.count), withTemplate: "_") ?? ""
 
 		}
-		let shareableFileName = "owncloud.online_" + time + ".log.txt"
+		let shareableFileName = VendorServices.shared.appName.replacingOccurrences(of: "/", with: "_") + "_" + time + ".log.txt"
 
 		if makeNamedCopy {
 			let shareableLogURL = FileManager.default.temporaryDirectory.appendingPathComponent(shareableFileName)
