@@ -55,6 +55,7 @@
 		<string>accountSetup.textField.keyboardAppearance: light</string>
 		<string>accountSetup.textField.label.stroke: #262B45</string>
 		<string>accountSetup.textField.placeholder.stroke: #6B7185</string>
+		<string>welcome.message.title.stroke: #262B45</string>
 	</array>
 	<key>branding.url-documentation</key>
 	<string>https://owncloud.online/faq/</string>
