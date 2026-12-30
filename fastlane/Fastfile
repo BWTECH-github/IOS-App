@@ -901,7 +901,8 @@ end
 
       if File.exist?("../" + themePath)
         # Copy the Branding.plist file with additional app and build informtion in the file name
-        sh "cp " + "\"../" + themePath + "\" \"../" + themeFolder + appName + "-" + version + "-" + ipaSuffix + ".plist\""
+        # Einzelne Argumente: Der App-Name kommt aus dem Branding und darf nie in eine Shell gelangen
+        sh("cp", "../" + themePath, "../" + themeFolder + appName.gsub("/", "_") + "-" + version + "-" + ipaSuffix + ".plist")
       end
 
     generate_appicon()
@@ -939,7 +940,7 @@ end
     
     
     if appBuildFlags.include? "REMOVE_EXTENSION_INTENTS"
-        sh "../removeExtension.sh \"../" + ipaName.gsub("/", "_") + "\" \"ownCloud Intents\""
+        sh("../removeExtension.sh", "../" + ipaName.gsub("/", "_"), "ownCloud Intents")
     end
 
   end
