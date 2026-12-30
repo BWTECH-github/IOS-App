@@ -1,0 +1,6 @@
+Bugfix: Clearer English message if no owncloud.online server is found
+
+If the server at an address is not an instance of owncloud.online, the English
+message said so in a sentence that did not fit every app name.
+
+https://github.com/BWTECH-github/IOS-App/commit/68570274

@@ -74,8 +74,8 @@ modules, file names) are unchanged.
 - **Check a server** without an account: `POST /index.php/apps/oauth2/api/v1/token` with the
   client id and secret as HTTP Basic and `grant_type=authorization_code&code=x`.
   `invalid_grant` means the client is registered, `invalid_client` means it is missing
-  and the login page would fail. Checked 2026-11-06: testoo.bw.tech, oc.bw.tech and
-  antgueupho850.owncloud.online have it.
+  and the login page would fail. Last checked: testoo.bw.tech on 2026-12-30, oc.bw.tech on
+  2026-11-06.
 
 ### PHP 8.4 Compatibility
 The owncloud.online backend runs PHP 8.4 with the following key dependencies:
@@ -98,6 +98,29 @@ The owncloud.online backend runs PHP 8.4 with the following key dependencies:
 | WebDAV (legacy) | `/remote.php/webdav` | ✅ Standard |
 | Sharing API | `/ocs/v2.php/apps/files_sharing/api/v1/shares` | ✅ Standard |
 | User Info | `/ocs/v2.php/cloud/user` | ✅ Standard |
+
+### Server Versions
+| Server | How it was checked | Date |
+|---|---|---|
+| owncloud.online 11.1 with oauth2 1.1.1 (testoo.bw.tech) | live, with the app and the integration tests of the SDK | 2026-12-30 |
+| public core `v11.1.4` and `main` (11.1.5 in progress) | by comparing the source code with what the app sends | 2026-12-30 |
+
+Known limits on the server side, seen live on 2026-12-30 unless noted otherwise:
+
+- **Mail address as user name, sign-in without OAuth2** (11.1.1 to 11.1.4): the server counts every
+  sign-in with the mail address as a failed attempt, even with the right password. From the
+  second start of the app on it answers `401` and `429`. Fixed for 11.1.5
+  (core commit `94f74d063b`). Until then, sign in with the user name. Servers with the
+  oauth2 app are not affected.
+- **User ids that contain `@`, repeated sign-in with OAuth2** (since 11.1.1, including `main`
+  as of 2026-12-30): after signing in again the browser ends on the start page instead of
+  the consent page, because `LoginController::getLoginTargetUrl()` drops every target that
+  contains `@`. The first sign-in is not affected.
+- **Waiting time after failed sign-ins** (since 11.1.1): while it runs, the server also refuses
+  the right password. The app does not know status `429` and shows this as declined
+  credentials. Wait up to 120 seconds, then sign in again or restart the app.
+- **oauth2 app**: core 11.1 needs oauth2 1.1.1 from the marketplace. With 0.x, the consent
+  page is likely to block the way back into the app (read in the code, not tested).
 
 ## Building
 

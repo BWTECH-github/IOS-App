@@ -105,6 +105,21 @@ Längenbegrenzungen von App Store Connect stehen in Klammern.
 
 **Keywords** (100): `cloud,storage,files,upload,photo,backup,GDPR,privacy,Germany,sync,share,documents` (81)
 
+## Neuigkeiten in dieser Version
+
+App Store Connect verlangt den Text für beide Sprachen (4000). Eine Pflicht zum Aktualisieren gibt es im App Store nicht:
+Geräte mit automatischen Updates laden die neue Version von selbst, alle anderen sehen sie als Update im App Store.
+
+**12.7.1, Deutsch**
+> • Konto bearbeiten: Der Name unter dem Logo ist jetzt gut lesbar.
+> • Der englische Hinweis bei einer falschen Server-Adresse ist klarer formuliert.
+> • Getestet mit owncloud.online 11.1.
+
+**12.7.1, English**
+> • Edit account: the name below the logo is now easy to read.
+> • Clearer message when an address does not lead to an owncloud.online server.
+> • Tested with owncloud.online 11.1.
+
 ## Altersfreigabe (Fragebogen)
 
 Alle Inhaltsfragen (Gewalt, sexuelle Inhalte, Nacktheit, Glücksspiel, Drogen/Alkohol/Tabak, Horror, Schimpfwörter, medizinische Informationen, Wettbewerbe) → **Keine**.

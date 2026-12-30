@@ -1,0 +1,13 @@
+Bugfix: Branded apps show only their own name, icon and links
+
+Apps built from this project for other brands showed the icon of
+owncloud.online, its name in messages, extensions and log files, and used its
+link schemes. They also offered the in-app purchases of the original app. They
+now use their own values everywhere. The app name no longer passes through a
+shell when such an app is built.
+
+https://github.com/BWTECH-github/IOS-App/commit/b48a7d45
+https://github.com/BWTECH-github/IOS-App/commit/f8437978
+https://github.com/BWTECH-github/IOS-App/commit/ef5c2522
+https://github.com/BWTECH-github/IOS-App/commit/661bc752
+https://github.com/BWTECH-github/IOS-App/commit/1bfa963d

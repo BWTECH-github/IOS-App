@@ -1,6 +1,7 @@
 # Table of Contents
 
-* [Changelog for unreleased](#changelog-for-owncloud-ios-client-unreleased-unreleased)
+* [Changelog for 12.7.1](#changelog-for-owncloudonline-ios-1271-2026-12-30)
+* [Changelog for 12.7.0](#changelog-for-owncloud-ios-client-1270-2026-03-27)
 * [Changelog for 12.6.1](#changelog-for-owncloud-ios-client-1261-2025-12-09)
 * [Changelog for 12.6.0](#changelog-for-owncloud-ios-client-1260-2025-08-08)
 * [Changelog for 12.5.0](#changelog-for-owncloud-ios-client-1250-2025-05-12)
@@ -31,11 +32,53 @@
 * [Changelog for 11.5.1](#changelog-for-owncloud-ios-client-1151-2021-02-17)
 * [Changelog for 11.5.0](#changelog-for-owncloud-ios-client-1150-2021-02-10)
 * [Changelog for 11.4.5 versions and below](#changelog-for-1145-versions-and-below)
-# Changelog for ownCloud iOS Client [unreleased] (UNRELEASED)
-The following sections list the changes in ownCloud iOS Client unreleased relevant to
+# Changelog for owncloud.online iOS [12.7.1] (2026-12-30)
+The following sections list the changes in owncloud.online iOS 12.7.1 relevant to
+admins and users.
+
+[12.7.1]: https://github.com/BWTECH-github/IOS-App/compare/6b8849f6...1bfa963d
+
+## Summary
+
+* Bugfix - Make the name below the logo readable in the account settings: [#672004b](https://github.com/BWTECH-github/IOS-App/commit/672004b6)
+* Bugfix - Clearer English message if no owncloud.online server is found: [#6857027](https://github.com/BWTECH-github/IOS-App/commit/68570274)
+* Bugfix - Branded apps show only their own name, icon and links: [#b48a7d4](https://github.com/BWTECH-github/IOS-App/commit/b48a7d45)
+
+## Details
+
+* Bugfix - Make the name below the logo readable in the account settings: [#672004b](https://github.com/BWTECH-github/IOS-App/commit/672004b6)
+
+   In "Edit account" the name of the app was white on a light background and hard
+   to read. It is now shown in the same dark blue as the other texts of the setup.
+
+   https://github.com/BWTECH-github/IOS-App/commit/672004b6
+
+* Bugfix - Clearer English message if no owncloud.online server is found: [#6857027](https://github.com/BWTECH-github/IOS-App/commit/68570274)
+
+   If the server at an address is not an instance of owncloud.online, the English
+   message said so in a sentence that did not fit every app name.
+
+   https://github.com/BWTECH-github/IOS-App/commit/68570274
+
+* Bugfix - Branded apps show only their own name, icon and links: [#b48a7d4](https://github.com/BWTECH-github/IOS-App/commit/b48a7d45)
+
+   Apps built from this project for other brands showed the icon of
+   owncloud.online, its name in messages, extensions and log files, and used its
+   link schemes. They also offered the in-app purchases of the original app. They
+   now use their own values everywhere. The app name no longer passes through a
+   shell when such an app is built.
+
+   https://github.com/BWTECH-github/IOS-App/commit/b48a7d45
+   https://github.com/BWTECH-github/IOS-App/commit/f8437978
+   https://github.com/BWTECH-github/IOS-App/commit/ef5c2522
+   https://github.com/BWTECH-github/IOS-App/commit/661bc752
+   https://github.com/BWTECH-github/IOS-App/commit/1bfa963d
+
+# Changelog for ownCloud iOS Client [12.7.0] (2026-03-27)
+The following sections list the changes in ownCloud iOS Client 12.7.0 relevant to
 ownCloud admins and users.
 
-[unreleased]: https://github.com/owncloud/ios-app/compare/milestone/12.6.1...master
+[12.7.0]: https://github.com/owncloud/ios-app/compare/milestone/12.6.1...milestone/12.7.0
 
 ## Summary
 

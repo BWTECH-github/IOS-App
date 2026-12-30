@@ -36,8 +36,10 @@ Kurzanleitung für den Store-Build der App `owncloud.online.bw.tech` (Team `A7VZ
 
 | Wert | Quelle | Aktuell |
 |---|---|---|
-| Marketing-Version (`CFBundleShortVersionString`) | Projekt-Build-Setting `APP_SHORT_VERSION` (`ownCloud.xcodeproj`, Projekt-Ebene). App: `MARKETING_VERSION = ${APP_SHORT_VERSION}`, Extensions lesen `$(APP_SHORT_VERSION)` direkt in ihrer Info.plist | `12.7.0` |
+| Marketing-Version (`CFBundleShortVersionString`) | Projekt-Build-Setting `APP_SHORT_VERSION` (`ownCloud.xcodeproj`, Projekt-Ebene). App: `MARKETING_VERSION = ${APP_SHORT_VERSION}`, Extensions lesen `$(APP_SHORT_VERSION)` direkt in ihrer Info.plist | `12.7.1` |
 | Build-Nummer (`CFBundleVersion`) | Projekt-Build-Setting `APP_VERSION`. App/Action-Extension: `CURRENT_PROJECT_VERSION = $(APP_VERSION)`, übrige Extensions `$(APP_VERSION)` in der Info.plist | `302` im Projekt |
+
+Zuletzt im Store: `12.7.0` (Build 306, seit 07.11.2026). `12.7.1` geht mit Build 307 heraus.
 
 Die Build-Nummer muss bei jedem Upload höher sein als die vorherige. `release.sh --build N`
 setzt `APP_VERSION=N` für alle Targets, ohne das Projekt zu ändern. Wenn die Marketing-Version
@@ -107,7 +109,10 @@ und für die Unit-Tests: Die StoreKit-Tests in `LicensingTests` werden dann übe
 
 ## Checkliste vor der Einreichung
 
-- [x] Demo-Konto für das App-Review angelegt: `appreview` auf https://testoo.bw.tech, mit Beispieldateien (Dokumente, Fotos, Projekte). Nur für Apple, nicht für eigene Tests benutzen. Die App lässt nur Basic-Auth-Konten zu.
+- [x] Demo-Konto für das App-Review angelegt: `appreview` auf https://testoo.bw.tech, mit Beispieldateien (Dokumente, Fotos, Projekte). Nur für Apple, nicht für eigene Tests benutzen. Die Anmeldung läuft über die Anmeldeseite des Servers (OAuth2).
+- [ ] **Vor jeder Einreichung** prüfen, dass `appreview` auf testoo noch besteht, sich mit dem hinterlegten Passwort anmelden kann und keine
+  Zwei-Faktor-Einrichtung verlangt wird. Am 30.12.2026 war das Konto gelöscht und wurde mit demselben Passwort und neuen Beispieldateien wieder angelegt.
+  Es muss bis zur Freigabe durch Apple bestehen bleiben.
 - [ ] Demo-Konto in App Store Connect unter „App-Review-Informationen“ eintragen. Das Passwort steht nicht im Repo, BW-TECH verwahrt es (Schlüsselbund des Release-Macs).
 - [ ] Hinweis zum Hintergrund-Standort in die Review-Notizen übernehmen (siehe store-texte.md).
 - [x] Screenshots: 6,9" iPhone und 13" iPad (neu erzeugen: `tools/appstore/screenshots/make-screenshots.sh`).

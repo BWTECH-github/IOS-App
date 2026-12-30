@@ -1,0 +1,6 @@
+Bugfix: Make the name below the logo readable in the account settings
+
+In "Edit account" the name of the app was white on a light background and hard
+to read. It is now shown in the same dark blue as the other texts of the setup.
+
+https://github.com/BWTECH-github/IOS-App/commit/672004b6
